@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import Spinner from "../components/Spinner";
+import CoinChart from "../components/CoinChart";
 
 // .env 파일에서 코인 상세 API URL을 가져옴
 const API_URL = import.meta.env.VITE_COIN_API_URL;
@@ -16,7 +17,7 @@ const CoinDetailsPage = () => {
   useEffect(() => {
     const fetchCoin = async () => {
       try {
-        await delay(20000);
+        await delay(2000);
         const res = await fetch(`${API_URL}/${id}`);
         if (!res.ok) throw new Error("코인 데이터를 가져오는데 실패했습니다.");
         const data = await res.json();
@@ -103,6 +104,8 @@ const CoinDetailsPage = () => {
           {new Date(coin.last_updated).toLocaleDateString()}
         </h4>
       </div>
+
+      <CoinChart coinId={coin.id} />
 
       <div
         className="coin-details-description"
