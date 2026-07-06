@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
+import Spinner from "../components/Spinner";
 
 // .env 파일에서 코인 상세 API URL을 가져옴
 const API_URL = import.meta.env.VITE_COIN_API_URL;
@@ -10,9 +11,12 @@ const CoinDetailsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
   useEffect(() => {
     const fetchCoin = async () => {
       try {
+        await delay(20000);
         const res = await fetch(`${API_URL}/${id}`);
         if (!res.ok) throw new Error("코인 데이터를 가져오는데 실패했습니다.");
         const data = await res.json();
@@ -24,9 +28,10 @@ const CoinDetailsPage = () => {
         setLoading(false);
       }
     };
-
     fetchCoin();
   }, [id]);
+
+  if (loading) return <Spinner />;
 
   if (loading)
     return <div className="loading">데이터를 불러오는 중입니다...</div>;

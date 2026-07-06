@@ -2,6 +2,7 @@ import CoinCard from "../components/CoinCard";
 import LimitSelector from "../components/LimitSelector";
 import FilterInput from "../components/FilterInput";
 import SortSelector from "../components/SortSelector";
+import Spinner from "../components/Spinner";
 
 const HomePage = ({
   coins,
@@ -44,7 +45,7 @@ const HomePage = ({
   return (
     <div>
       <h1>🚀 크립토 대시 보드</h1>
-      {loading && <p>Loading...</p>}
+      {loading && <Spinner />}
       {error && <div className="error">{error}</div>}
       {/* 검색, 개수조절, 정렬 컨트롤러 표시 */}
       <div className="top-controls">
